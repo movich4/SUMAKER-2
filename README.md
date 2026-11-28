@@ -92,6 +92,8 @@ En esta placa se suelda una hilera de pines hembra para conectar la PCB de contr
 
 ### Baterías y BMS
 
+El robot utiliza **dos baterías recargables de litio de formato 16340**, conectadas en serie (configuración **2S**). Los portabaterías del montaje corresponden a este formato.
+
 El BMS protege las baterías frente a una descarga excesiva. En la primera versión no tuve en cuenta que el modelo utilizado cortaba la alimentación por baja tensión y no se reactivaba simplemente al cambiar las baterías. Habitualmente estos módulos se montan dentro de un pack y se reactivan al aplicar una tensión de carga.
 
 La solución que incorporé fue un pulsador que une momentáneamente el GND de la batería con el GND de salida del BMS. En la primera versión hacía ese puente con un cable. Este comportamiento corresponde al BMS utilizado; hay que comprobar el funcionamiento y las conexiones del modelo que se monte.
@@ -100,7 +102,7 @@ Si rediseñara esta parte, probablemente estudiaría una solución con un integr
 
 **La PCB no incorpora protección contra inversión de polaridad.** Es necesario comprobar la orientación de las baterías y de los módulos antes de conectar la alimentación. En el diseño original prioricé la simplicidad y me preocupaba que añadir un diodo o un MOSFET entre la batería y el BMS alterase su funcionamiento; esa fue una decisión de este diseño, no una imposibilidad general de añadir protección.
 
-En algunas vistas 3D aparece un BMS con forma parecida a un ocho. Finalmente lo descarté por su tamaño y utilicé un modelo circular, del tipo que se puede buscar como **«BMS 2S 18650»**.
+En algunas vistas 3D aparece un BMS con forma parecida a un ocho. Finalmente lo descarté por su tamaño y utilicé un modelo circular, del tipo que se puede buscar como **«BMS 2S 18650»**. La referencia «18650» forma parte del término de búsqueda del módulo; las baterías utilizadas en este robot son **16340**.
 
 ![Ejemplo del formato circular del BMS utilizado](Imagenes/documentacion/bms-circular.png)
 
