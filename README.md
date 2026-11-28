@@ -16,6 +16,7 @@ Después del éxito que tuvo el Sumaker V1 en la primera edición de la **Fira M
 | [Arduino/Sumaker_v2_ps3](Arduino/Sumaker_v2_ps3) | Programa de control mediante un mando PS3 y sus archivos auxiliares. |
 | [esquemas](esquemas) | Esquemas eléctricos de las placas de control y potencia en PDF. |
 | [gerber](gerber) | Archivos Gerber comprimidos para fabricar las dos PCB. |
+| [Freecad](Freecad) | Modelo editable del robot en FreeCAD: [Sumaker_V2_simple.FCStd](Freecad/Sumaker_V2_simple.FCStd). |
 | [STL](STL) | Pala, separador y soportes de los motores para impresión 3D. |
 | [Imagenes](Imagenes) | Imágenes del robot, las placas y las conexiones. |
 
@@ -119,6 +120,8 @@ Los archivos para fabricar las placas son:
 - **Potencia:** [esquema PDF](esquemas/Schematic_Sumaker-Power-v2.pdf) y [Gerber ZIP](gerber/Gerber_Sumaker-Power-v2.zip).
 
 En [STL](STL) se encuentran la pala, el separador y las cuatro piezas de soporte de los motores: superior e inferior, para el lado derecho y el izquierdo.
+
+Para consultar o modificar el diseño 3D, abre [Sumaker_V2_simple.FCStd](Freecad/Sumaker_V2_simple.FCStd) con FreeCAD.
 
 Antes de fabricar, revisa los esquemas y contrasta los módulos que vayas a utilizar con las huellas y la serigrafía de las placas. El material compartido no incluye una lista de compra completa con referencias de todos los componentes ni un perfil de impresión 3D.
 
