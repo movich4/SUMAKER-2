@@ -138,14 +138,6 @@ El código corresponde a un ESP32 y utiliza la API PWM antigua de Arduino-ESP32 
 
 La variante PS3 requiere la biblioteca que proporciona `Ps3Controller.h`, disponible en [esp32-ps3](https://github.com/jvpernis/esp32-ps3). Sigue sus instrucciones de emparejamiento y ajusta la dirección utilizada en `Ps3.begin(...)` a la configuración de tu mando. La dirección que aparece en el programa corresponde al montaje original.
 
-### Observaciones sobre el código compartido
-
-Los programas se publican tal como estaban en la carpeta original. No se han compilado ni probado en hardware durante la preparación de este repositorio.
-
-En el programa autónomo hay dos condiciones escritas como `if (lado = derecho)` y `else if (lado = izquierdo)`. El operador `=` asigna un valor; si la intención es comparar el lado detectado, debe utilizarse `==`. Conviene revisar estas condiciones antes de probar el funcionamiento autónomo.
-
-En la variante PS3, el `loop()` comprueba si existe conexión, pero no ordena detener los motores cuando se pierde. Antes de utilizarla, revisa y prueba el comportamiento ante una desconexión del mando.
-
 ---
 
 Si te animas a fabricar un par, es un proyecto entretenido de construir y que a los niños les gusta mucho.
