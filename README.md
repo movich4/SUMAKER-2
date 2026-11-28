@@ -6,7 +6,7 @@ Robot de sumo basado en ESP32, pensado para que resulte fácil de fabricar y par
 
 Después del éxito que tuvo el Sumaker V1 en la primera edición de la **Fira Maker de Lleida**, me decidí a crear una segunda versión. Aquí comparto la documentación, el código, los esquemas, los archivos Gerber y las piezas imprimibles para quienes quieran construirlo.
 
-**Autor: Movich4.** Este README adapta el documento [Presentacion.odt](Presentacion.odt), con correcciones de ortografía y redacción. El documento y los archivos originales también se incluyen en el repositorio.
+**Autor: Movich4.**
 
 ## Archivos del proyecto
 
@@ -18,7 +18,6 @@ Después del éxito que tuvo el Sumaker V1 en la primera edición de la **Fira M
 | [gerber](gerber) | Archivos Gerber comprimidos para fabricar las dos PCB. |
 | [STL](STL) | Pala, separador y soportes de los motores para impresión 3D. |
 | [Imagenes](Imagenes) | Imágenes del robot, las placas y las conexiones. |
-| [Presentacion.odt](Presentacion.odt) | Documento original del proyecto. |
 
 Para descargar todo el proyecto, utiliza **Code → Download ZIP** en GitHub o clona este repositorio:
 
