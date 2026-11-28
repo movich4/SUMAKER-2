@@ -6,6 +6,8 @@ Robot de sumo basado en ESP32, pensado para que resulte fácil de fabricar y par
 
 Después del éxito que tuvo el Sumaker V1 en la primera edición de la **Fira Maker de Lleida**, me decidí a crear una segunda versión. Aquí comparto la documentación, el código, los esquemas, los archivos Gerber y las piezas imprimibles para quienes quieran construirlo.
 
+También se incluyen el código y las piezas STL de una **minicargadora tipo Bobcat**, que reutiliza las PCB del Sumaker y se controla con un mando PS3.
+
 **Autor: Movich4.**
 
 ## Archivos del proyecto
@@ -14,10 +16,12 @@ Después del éxito que tuvo el Sumaker V1 en la primera edición de la **Fira M
 | --- | --- |
 | [Arduino/Sumaker_v2](Arduino/Sumaker_v2) | Programa para el funcionamiento autónomo y sus archivos auxiliares. |
 | [Arduino/Sumaker_v2_ps3](Arduino/Sumaker_v2_ps3) | Programa de control mediante un mando PS3 y sus archivos auxiliares. |
+| [Arduino/Bobcat_ps3_controller](Arduino/Bobcat_ps3_controller) | Programa de la minicargadora Bobcat con mando PS3, junto con `bobcat.h` y `bobcat.cpp`. |
 | [esquemas](esquemas) | Esquemas eléctricos de las placas de control y potencia en PDF. |
 | [gerber](gerber) | Archivos Gerber comprimidos para fabricar las dos PCB. |
 | [Freecad](Freecad) | Modelo editable del robot en FreeCAD: [Sumaker_V2_simple.FCStd](Freecad/Sumaker_V2_simple.FCStd). |
 | [STL](STL) | Pala, separador y soportes de los motores para impresión 3D. |
+| [STL_bobcad](STL_bobcad) | Piezas imprimibles de la Bobcat, incluidos los soportes de motores de la subcarpeta `soporte_motores_pcb`. |
 | [Imagenes](Imagenes) | Imágenes del robot, las placas y las conexiones. |
 
 Para descargar todo el proyecto, utiliza **Code → Download ZIP** en GitHub o clona este repositorio:
@@ -40,7 +44,11 @@ La segunda versión debía cumplir estos requisitos:
 - **Permitir usar la PCB de control como placa de expansión del ESP32**, también en proyectos ajenos al robot.
 - **Reutilizar las mismas PCB en distintos robots**, por ejemplo, una minicargadora teledirigida tipo Bobcat. También tenía intención de diseñar algún robot con patas, cuadrúpedo o hexápodo.
 
-Estas imágenes muestran la idea de reutilizar las placas en una minicargadora. Los archivos STL incluidos en este repositorio corresponden al Sumaker; no se incluyen los diseños de la minicargadora.
+### Minicargadora Bobcat
+
+La Bobcat es una adaptación que reutiliza las placas del Sumaker. El repositorio incluye su [programa para ESP32 con mando PS3](Arduino/Bobcat_ps3_controller) y sus [18 archivos STL](STL_bobcad): cabina, brazos, pala, laterales, tapas, parachoques, soporte para servos, uniones y soportes de motores.
+
+El joystick izquierdo controla el desplazamiento y el giro. El joystick derecho controla la elevación de los brazos y la inclinación de la pala mediante tres servos.
 
 ![Minicargadora que reutiliza la electrónica](Imagenes/documentacion/minicargadora.png)
 
@@ -121,7 +129,7 @@ Los archivos para fabricar las placas son:
 - **Control:** [esquema PDF](esquemas/Schematic_Sumaker-Control-v2.pdf) y [Gerber ZIP](gerber/Gerber_Sumaker-Control-v2.zip).
 - **Potencia:** [esquema PDF](esquemas/Schematic_Sumaker-Power-v2.pdf) y [Gerber ZIP](gerber/Gerber_Sumaker-Power-v2.zip).
 
-En [STL](STL) se encuentran la pala, el separador y las cuatro piezas de soporte de los motores: superior e inferior, para el lado derecho y el izquierdo.
+En [STL](STL) se encuentran la pala, el separador y las cuatro piezas de soporte de los motores del Sumaker: superior e inferior, para el lado derecho y el izquierdo. Las piezas de la minicargadora Bobcat están en [STL_bobcad](STL_bobcad), incluidos los soportes de motores de [soporte_motores_pcb](STL_bobcad/soporte_motores_pcb).
 
 Para consultar o modificar el diseño 3D, abre [Sumaker_V2_simple.FCStd](Freecad/Sumaker_V2_simple.FCStd) con FreeCAD.
 
@@ -129,16 +137,19 @@ Antes de fabricar, revisa los esquemas y contrasta los módulos que vayas a util
 
 ## Programas Arduino
 
-Se incluyen dos programas independientes. Abre el archivo `.ino` de la variante elegida y conserva sus archivos `sumaker_v2.h` y `sumaker_v2.cpp` en la misma carpeta:
+Se incluyen tres programas independientes. Abre el archivo `.ino` de la variante elegida y conserva sus archivos auxiliares en la misma carpeta: `sumaker_v2.h` y `sumaker_v2.cpp` para el Sumaker, o `bobcat.h` y `bobcat.cpp` para la Bobcat.
 
 | Variante | Archivo principal | Uso |
 | --- | --- | --- |
 | Autónoma | [Sumaker_v2.ino](Arduino/Sumaker_v2/Sumaker_v2.ino) | Detección del rival mediante ultrasonidos y del borde mediante sensores de suelo. |
 | RC con PS3 | [Sumaker_v2_ps3.ino](Arduino/Sumaker_v2_ps3/Sumaker_v2_ps3.ino) | Control de los motores con los joysticks del mando. |
+| Bobcat con PS3 | [Bobcat_ps3_controller.ino](Arduino/Bobcat_ps3_controller/Bobcat_ps3_controller.ino) | Control del desplazamiento, la elevación de los brazos y la inclinación de la pala. |
 
 El código corresponde a un ESP32 y utiliza la API PWM antigua de Arduino-ESP32 (`ledcSetup` y `ledcAttachPin`). Esas funciones se eliminaron en la versión 3.0: para conservar el código tal como está, utiliza un entorno de la serie 2.x; para una versión 3.x será necesario adaptarlo. Consulta la [guía oficial de migración de Espressif](https://docs.espressif.com/projects/arduino-esp32/en/latest/migration_guides/2.x_to_3.0.html). No se ha verificado una versión exacta del entorno durante esta publicación.
 
-La variante PS3 requiere la biblioteca que proporciona `Ps3Controller.h`, disponible en [esp32-ps3](https://github.com/jvpernis/esp32-ps3). Sigue sus instrucciones de emparejamiento y ajusta la dirección utilizada en `Ps3.begin(...)` a la configuración de tu mando. La dirección que aparece en el programa corresponde al montaje original.
+Las variantes con mando PS3, tanto la del Sumaker como la de la Bobcat, requieren la biblioteca que proporciona `Ps3Controller.h`, disponible en [esp32-ps3](https://github.com/jvpernis/esp32-ps3). Sigue sus instrucciones de emparejamiento y ajusta la dirección utilizada en `Ps3.begin(...)` a la configuración de tu mando. Las direcciones que aparecen en los programas corresponden a los montajes originales.
+
+El programa de la Bobcat también utiliza `ESP32Servo.h`. Los pines y los límites de recorrido de sus tres servos se definen en [bobcat.h](Arduino/Bobcat_ps3_controller/bobcat.h).
 
 ---
 
